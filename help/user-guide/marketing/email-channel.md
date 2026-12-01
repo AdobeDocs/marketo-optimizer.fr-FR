@@ -18,9 +18,9 @@ topic_v2:
     internal-label: Optimization
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 8c2e4b17decc42fe5efe36f5bd50ebceacb5d8a1
+source-git-commit: 2c26dd06e5aad24308b3220ab2e276fbe8773730
 workflow-type: tm+mt
-source-wordcount: '2734'
+source-wordcount: '2830'
 ht-degree: 8%
 ---
 # Créer des e-mails et les ajouter aux parcours
@@ -60,7 +60,7 @@ L’état de l’e-mail détermine la disponibilité de l’action :
 
 Assurez-vous que votre rôle d’utilisateur inclut les [autorisations de produit](../start/permissions-reference.md) suivantes pour les tâches que vous effectuez :
 
-* **[!UICONTROL Afficher les programmes B2B]** et **[!UICONTROL Afficher les dossiers B2B]** - Affichez les programmes et les dossiers où se trouvent les e-mails.
+* **[!UICONTROL Afficher les programmes B2B]** et **[!UICONTROL Afficher les dossiers B2B]** — Affichez les programmes et les dossiers où se trouvent les e-mails.
 * **[!UICONTROL Afficher les e-mails B2B]** - Afficher les e-mails.
 * **[!UICONTROL Gérer les e-mails B2B]** - Créez, modifiez, dupliquez, renommez, supprimez et publiez des e-mails.
 * **[!UICONTROL Gérer les Parcours de personne B2B]** - Ajoutez ou remplacez des actions d’e-mail dans un parcours de personne. Pour accéder aux parcours en lecture seule, utilisez **[!UICONTROL Afficher les Parcours de personne B2B]**.
@@ -69,7 +69,7 @@ Assurez-vous que votre rôle d’utilisateur inclut les [autorisations de produi
 Des autorisations supplémentaires ne sont requises que si vous effectuez les tâches de configuration ou d’envoi associées suivantes :
 
 * **[!UICONTROL Gérer les programmes B2B]** - Créez un programme s’il n’existe pas déjà.
-* **[!UICONTROL Gérer les configurations des canaux B2B]** et **[!UICONTROL Afficher les paramètres d’e-mail B2B]** - Créez une configuration de canal e-mail. Les administrateurs ont également besoin de **[!UICONTROL Gérer les paramètres d’e-mail B2B]** pour configurer les paramètres de diffusion e-mail.
+* **[!UICONTROL Gérer les configurations des canaux B2B]** et **[!UICONTROL Afficher les paramètres d’e-mail B2B]** — Créer une configuration de canal e-mail. Les administrateurs ont également besoin de **[!UICONTROL Gérer les paramètres d’e-mail B2B]** pour configurer les paramètres de diffusion e-mail.
 * **[!UICONTROL Publier les Parcours de personne B2B]** - Publiez le parcours qui envoie l’e-mail.
 
 Avant de créer un email, vérifiez les points suivants :
@@ -202,7 +202,7 @@ Un brouillon d’e-mail comporte trois onglets : **[!UICONTROL Propriétés]**, 
 
 1. Cliquez sur **[!UICONTROL Modifier le corps de l’e-mail]** pour accéder aux outils de conception visuelle et commencer [à créer votre contenu](../content/email-authoring.md).
 
-   Vous pouvez également cliquer sur **[!UICONTROL Éditeur de code]** pour coder votre propre contenu dans HTML brut. Si vous disposez déjà d’HTML à réutiliser pour votre conception d’e-mail, vous pouvez le copier et le coller dans l’éditeur.
+   Vous pouvez également cliquer sur **[!UICONTROL Éditeur de code]** pour coder votre propre contenu dans HTML brut. Si vous disposez déjà d’HTML à réutiliser pour votre conception d’e-mail, vous pouvez l’insérer dans l’éditeur.
 
 ### Vérifier les alertes {#alerts}
 
@@ -289,7 +289,7 @@ Le duplicata est créé en tant que brouillon avec le même contenu et les même
 
 Pour envoyer un e-mail, ajoutez-le à un parcours dans le même programme. Lorsque vous sélectionnez un e-mail, [!DNL Marketo Optimizer] en fait une copie pour ce parcours et publie automatiquement la copie. Les e-mails proviennent de l’arborescence des programmes. Par conséquent, [créez et publiez l’e-mail](#create-email-from-programs) en premier.
 
-Vous pouvez utiliser le même e-mail dans plusieurs parcours. Chaque fois que vous le sélectionnez, une copie distincte est créée pour ce parcours et vous pouvez donner à chaque copie un nom unique.
+Vous pouvez utiliser le même e-mail dans plusieurs parcours. Chaque fois que vous le sélectionnez, une copie distincte est créée pour ce parcours et vous pouvez attribuer à chaque copie un nom unique.
 
 ### Sélectionner un e-mail pour une action Envoyer un e-mail {#select-email-in-journey}
 
@@ -301,7 +301,16 @@ Vous pouvez utiliser le même e-mail dans plusieurs parcours. Chaque fois que vo
 
    * **[!UICONTROL Sélectionner un e-mail dans l’arborescence des programmes]** - Sélectionnez cette option pour utiliser un e-mail publié à partir du programme du parcours ou de ses dossiers.
 
-   * **[!UICONTROL Utiliser un e-mail personnalisé par l’IA]** - Sélectionnez cette option pour utiliser un e-mail généré par l’IA. Ces e-mails sont optimisés de sorte que les clients de boîte de réception assistés par l’IA fondent leurs résumés et leurs réponses dans vos offres et appels à l’action.
+   * **[!UICONTROL Utiliser un e-mail personnalisé par l’IA]** - Sélectionnez cette option pour utiliser un e-mail généré par l’IA. L’e-mail regroupe des variantes basées sur le persona en tant que contenu conditionnel, de sorte que chaque destinataire reçoit automatiquement la version correspondant à son persona lorsque le parcours l’envoie.
+
+   Les deux sources d’e-mail fonctionnent différemment dans un parcours :
+
+   | | E-mail à partir de l’arborescence du programme | E-mail personnalisé par l’IA |
+   | --- | --- | --- |
+   | Choix | Boîte de dialogue _[!UICONTROL Sélectionner un e-mail]_, qui répertorie les e-mails publiés à partir du programme et de ses dossiers | _[!UICONTROL Sélectionnez une boîte de dialogue d’e-mail générée par l’IA]_ qui répertorie les e-mails enregistrés dans la bibliothèque d’IA |
+   | Configuration des canaux | Défini dans l’email sélectionné | Sélectionné dans l’onglet **[!UICONTROL Actions]** après avoir cliqué sur **[!UICONTROL Modifier l’e-mail]** |
+   | Publication | Dès que vous le sélectionnez | Lorsque vous publiez le parcours |
+   | Modification | Lecture seule | Modifiable avec **[!UICONTROL Modifier l’e-mail]** jusqu’à la publication du parcours |
 
    ![Agir - Source de l&#39;e-mail](./assets/person-action-node-email-source.png){width="600"}
 
@@ -325,7 +334,7 @@ Vous pouvez utiliser le même e-mail dans plusieurs parcours. Chaque fois que vo
 
    * **_E-mail personnalisé par l’IA:_** Dans la boîte de dialogue _[!UICONTROL Sélectionner un e-mail généré par l’IA]_, recherchez et sélectionnez l’e-mail personnalisé.
 
-     Sélectionnez un e-mail personnalisé dans la liste. La boîte de dialogue répertorie les _e-mails personnalisés par l’IA_ stockés dans la bibliothèque d’IA. Pour plus d’informations, voir Personnaliser le contenu d’un e-mail par persona.
+     Sélectionnez un e-mail personnalisé dans la liste. La boîte de dialogue répertorie les _e-mails personnalisés par l’IA_ stockés dans la bibliothèque d’IA. Pour terminer la configuration de l’e-mail, y compris sa configuration de canal, consultez [Sortie enregistrée et utilisation dans un parcours](../agents/personalize-content.md#saved-output).
 
      ![Sélectionner une boîte de dialogue d’e-mail générée par l’IA](./assets/person-action-node-email-select-ai-generated.png){width="450" zoomable="yes"}
 
