@@ -19,61 +19,61 @@ topic_v2:
     internal-label: Personalization
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: d46d6ad64726b6a4fb07e10c081b08e7336f151a
+source-git-commit: 48373792b0f62d999a94fdf31977759d0b9c759a
 workflow-type: tm+mt
-source-wordcount: '1238'
+source-wordcount: '1439'
 ht-degree: 0%
 ---
 
 # Personnaliser le contenu des e-mails par persona
 
-La compétence Personalization de contenu _transforme un e-mail en variantes basées sur les rôles et basées sur les données. Vous n’avez donc pas besoin de créer un e-mail distinct pour chaque audience._ Au lieu d’envoyer un seul message après un événement, cette compétence résout votre audience en [personnage dérivé](../audiences/personas.md) cohortes, surface les informations et génère des variantes personnalisées. Chaque variante est enregistrée en tant que contenu conditionnel dans un seul e-mail. Ainsi, chaque personne reçoit automatiquement la version qui correspond à son persona lorsqu’un parcours l’envoie.
+La compétence _Personalization de contenu_ transforme un e-mail en variantes basées sur les rôles et basées sur les données. Vous n’avez donc pas à créer un e-mail distinct pour chaque audience. Au lieu d’envoyer un message après un événement, cette compétence résout votre audience en [personnages dérivés](../audiences/personas.md), fait apparaître les informations et génère des variantes personnalisées. Chaque variante est enregistrée en tant que contenu conditionnel dans un seul e-mail. Ainsi, chaque personne reçoit automatiquement la version qui correspond à son persona lorsqu’un parcours l’envoie.
 
 * **Compétences** - `content-personalization`
-* **Appel** - Dans l’interface [chat](./chat-interface.md), décrivez une audience cible pour un nouvel e-mail, ou sélectionnez **[!UICONTROL Personnaliser l’e-mail]** ou **[!UICONTROL Analyser l’e-mail]** dans le menu _Plus_ d’un brouillon [e-mail dans l’arborescence des programmes](../marketing/email-channel.md#personalize-analyze)
-* **Lit à partir de / écrit sur** - [!DNL Marketo Optimizer]
+* **Appel** - Dans l’interface de [conversation](./chat-interface.md), décrivez une audience cible pour un nouvel e-mail ou sélectionnez **[!UICONTROL Personnaliser l’e-mail]** ou **[!UICONTROL Analyser l’e-mail]** dans le menu _Plus_ d’un brouillon d’e-mail [dans l’arborescence des programmes](../marketing/email-channel.md#personalize-analyze)
+* **Lit à partir de / écrit dans** - [!DNL Marketo Optimizer]
 
 ## Principaux concepts {#key-concepts}
 
 | Terme | Définition |
 | --- | --- |
-| **cohorte Persona** | Groupe de personnes qui partagent un profil [&#x200B; dérivé](../audiences/personas.md) tel que _PDG/PDV_ ou _contributeur individuel_. |
+| **Cohorte Persona** | Groupe de personnes qui partagent un [persona dérivé](../audiences/personas.md), tel que _CXO/EVP_ ou _Contributeur individuel_. |
 | **Segment** | Groupe de personnes défini selon n’importe quel critère, comme une personne, un secteur ou un niveau d’engagement. Une cohorte de personnages est un segment défini spécifiquement par des personnages dérivés partagés. |
 | **Groupe cible** | L’audience que vous décrivez en langage naturel. La compétence la résout en cohortes de personas correspondantes. |
-| **&#x200B;**&#x200B;| Une conclusion basée sur les données à propos du message, du positionnement ou du ton qui fonctionne le mieux pour une cohorte de personas, tirée de vos propres données. |
+| **Insight** | Une conclusion basée sur les données à propos du message, du positionnement ou du ton qui fonctionne le mieux pour une cohorte de personas, tirée de vos propres données. |
 | **Variante** | Version personnalisée des sections d’e-mail que vous avez choisi de personnaliser, générée pour une cohorte de personas. |
-| **E-mail personnalisé IA** | L’e-mail unique enregistré qui regroupe chaque variante en tant que bloc [contenu conditionnel](../content/conditional-content.md). |
-| **Audit des emails** | Analyse d’un e-mail existant par rapport à chacun de vos segments de groupe cible, montrant ce qui résonne et ce qu’il faut améliorer pour chaque profil avant de le personnaliser. |
+| **E-mail personnalisé par l’IA** | E-mail unique enregistré qui regroupe chaque variante sous la forme de [blocs de contenu conditionnel](../content/conditional-content.md). |
+| **Audit des e-mails** | Analyse d’un e-mail existant par rapport à chacun de vos segments de groupe cible, montrant ce qui résonne et ce qu’il faut améliorer pour chaque profil avant de le personnaliser. |
 
 ## Conditions préalables {#prerequisites}
 
 * Accès à [!DNL Marketo Optimizer] avec [!DNL CX Coworker] activé.
-* [Rôles dérivés](../audiences/personas.md) résolus dans vos données. La compétence s’appuie sur ces classifications pour créer des cohortes de personas. La prise en charge des personas personnalisés est prévue pour une version ultérieure.
+* [Les personnages dérivés](../audiences/personas.md) ont été résolus dans vos données. La compétence s’appuie sur ces classifications pour créer des cohortes de personas. La prise en charge des personas personnalisés est prévue pour une version ultérieure.
 * Suffisamment de données historiques pour obtenir des informations. Si les informations ne sont pas disponibles pour une cohorte de personas, la compétence vous indique que les données sont insuffisantes et se replie sur les bonnes pratiques générales pour cette personne.
 * Un [modèle d’e-mail](../content/templates.md) ou un brouillon [e-mail](../marketing/email-channel.md) existant dans un programme.
-* Un parcours de personne[&#128279;](../marketing/person-journeys.md) qui contient le nœud d’action _Envoyer un e-mail_ utilisé pour diffuser l’e-mail personnalisé.
+* Un parcours de [personne](../marketing/person-journeys.md) contenant le nœud d’action _Envoyer un e-mail_ utilisé pour diffuser l’e-mail personnalisé.
 
 ## Création et personnalisation d’un e-mail à partir d’un modèle {#create-personalize-from-template}
 
 Ce flux crée un nouvel e-mail et le personnalise dans la même conversation.
 
-1. **Appelez la compétence `/content-personalization`** dans l’interface de conversation [!DNL Coworker].
+1. **Appeler la compétence `/content-personalization`** dans l’interface de conversation [!DNL Coworker].
 
 1. **Fournissez le contenu.**
 
    Chargez un résumé du contenu ou décrivez le contenu de votre choix en langage naturel.
 
-1. **Sélectionnez un modèle** dans votre bibliothèque [modèle](../content/templates.md).
+1. **Sélectionnez un modèle** dans votre bibliothèque [de modèles](../content/templates.md).
 
-1. **Examiner le brouillon.**
+1. **Examinez le brouillon.**
 
-   [!DNL Coworker] mappe le contenu au modèle et génère un e-mail de brouillon. Vous pouvez effectuer des modifications de texte de base en ligne.
+   [!DNL Coworker] mappe votre contenu au modèle et génère un e-mail de brouillon. Vous pouvez effectuer des modifications de texte de base en ligne.
 
    >[!WARNING]
    >
    >Seules les modifications de texte de base sont disponibles en ligne lors de la création. Pour des modifications avancées, enregistrez l’e-mail et ouvrez-le dans l’[espace de conception visuelle](../content/email-authoring.md).
 
-1. **Décrivez le groupe cible** en langage naturel.
+1. **Décrire le groupe cible** en langage naturel.
 
 1. **Examinez les cohortes de personas résolues**.
 
@@ -81,11 +81,11 @@ Ce flux crée un nouvel e-mail et le personnalise dans la même conversation.
 
 1. **Confirmez le groupe cible**.
 
-   Ensuite, [!DNL Coworker] récupère des informations pour chaque cohorte de personnages résolue.
+   Ensuite, [!DNL Coworker] récupère des informations pour chaque cohorte de personas résolue.
 
-1. **Sélectionnez les sections à personnaliser** telles que l’objet ou une section de corps, et passez en revue les variantes générées.
+1. **Sélectionnez les sections à personnaliser**, telles que l&#39;objet ou une section de corps, et passez en revue les variantes générées.
 
-   Régénérer une variante si elle ne correspond pas. Le nombre de cohortes de personnages n’est pas fixe. Cela dépend de votre groupe cible et de vos données.
+   Régénérez une variante si elle n’est pas appropriée. Le nombre de cohortes de personnages n’est pas fixe. Cela dépend de votre groupe cible et de vos données.
 
 1. **Enregistrez l’e-mail**.
 
@@ -95,25 +95,25 @@ Ce flux crée un nouvel e-mail et le personnalise dans la même conversation.
 
 ## Analyse d’un email existant {#analyze-existing-email}
 
-L’outil _Analyser_ est disponible uniquement pour les brouillons d’e-mails. Une fois qu’un e-mail est publié, il ne peut pas être modifié. Dans l&#39;arborescence des programmes, cliquez sur l&#39;icône _Plus_ (**...**) en regard d’un brouillon [e-mail](../marketing/email-channel.md#manage-emails) et choisissez **[!UICONTROL Analyser l’e-mail]**.
+L&#39;outil _Analyser_ est disponible uniquement pour les brouillons d&#39;e-mails. Une fois qu’un e-mail est publié, il ne peut pas être modifié. Dans l&#39;arborescence des programmes, cliquez sur l&#39;icône _Plus_ (**...**) à côté d’un brouillon [e-mail](../marketing/email-channel.md#manage-emails) et choisissez **[!UICONTROL Analyser l’e-mail]**.
 
-![Menu Plus de l’arborescence des programmes](../marketing/assets/email-tree-more-menu.png){width="400"}
+![Menu Plus de l&#39;arborescence des programmes](../marketing/assets/email-tree-more-menu.png){width="400"}
 
 Pour exécuter un audit d’e-mail :
 
-1. **Décrivez le groupe cible** pour lequel vous souhaitez effectuer une personnalisation, en termes de son rôle.
+1. **Décrivez le groupe cible** pour lequel vous souhaitez effectuer une personnalisation, en termes de personnage.
 
-   Par exemple, _Personnes ayant des rôles marketing_ ou _Personnes ayant des fonctions de leadership_.
+   Par exemple, _Personnes dans des rôles marketing_ ou _Personnes dans des fonctions de leadership_.
 
-1. **Vérifier l’audit des e-mails.**
+1. **Vérifier l&#39;audit des e-mails.**
 
-   [!DNL Coworker] résout votre description en segments personnels et affiche une vignette **Audit des e-mails** répertoriant chaque segment, puis examine l’e-mail par rapport à chacun d’eux pour mettre en évidence ce qui résonne et ce qu’il faut améliorer.
+   [!DNL Coworker] résout votre description en segments de persona et affiche une carte **Audit des e-mails** répertoriant chaque segment, puis examine l’e-mail par rapport à chacun pour mettre en évidence ce qui résonne et ce qu’il faut améliorer.
 
-1. [!DNL Coworker] vous demande ce que vous devez faire ensuite, notamment **[!UICONTROL Voir l’audit section par section]** et **[!UICONTROL Personnaliser cet e-mail]**.
+1. [!DNL Coworker] demande ce qu&#39;il faut faire ensuite, y compris **[!UICONTROL Voir l&#39;audit section par section]** et **[!UICONTROL Personnaliser cet e-mail]**.
 
-1. Sélectionnez **[!UICONTROL Voir l’audit section par section]** pour ouvrir une vue **_Analyse e-mail_** avec un sélecteur de persona et des recommandations spécifiques pour chaque section.
+1. Sélectionnez **[!UICONTROL Voir l’audit section par section]** pour ouvrir une vue **_Analyse des e-mails_** avec un sélecteur de persona et des recommandations spécifiques pour chaque section.
 
-   Chaque section indique le nombre de modifications recommandées et chaque persona indique le nombre de recommandations (`4 recommendations for SVP/VP`, par exemple). Vous pouvez également appliquer les recommandations directement en saisissant _personnaliser_ dans le chat.
+   Chaque section indique le nombre de modifications recommandées et chaque persona indique un nombre de recommandations, tel que `4 recommendations for SVP/VP`. Vous pouvez également appliquer les recommandations directement en saisissant _personnaliser_ dans le chat.
 
 1. Dans l’audit, sélectionnez **[!UICONTROL Personnaliser cet e-mail]** pour appliquer les informations et générer des variantes.
 
@@ -123,39 +123,63 @@ Pour exécuter un audit d’e-mail :
 
 ## Personnaliser un email existant {#personalize-existing-email}
 
-Sélectionnez **[!UICONTROL Personnaliser l’e-mail]** dans le menu _Plus_ d’un brouillon d’e-mail dans l’arborescence des programmes, ou continuez à partir d’un [audit d’e-mail](#analyze-existing-email) pour personnaliser un e-mail que vous avez déjà créé.
+Sélectionnez **[!UICONTROL Personnaliser l&#39;e-mail]** dans le menu _Plus_ d&#39;un brouillon d&#39;e-mail dans l&#39;arborescence des programmes, ou continuez à partir d&#39;un [audit d&#39;e-mail](#analyze-existing-email), pour personnaliser un e-mail que vous avez déjà créé.
 
 1. **Examinez les cohortes de personas résolues.**
 
    [!DNL Coworker] examine vos données et renvoie les cohortes de persona qui correspondent à votre description, avec un nombre pour chacune d’elles. Modifiez la description du groupe cible et réessayez si nécessaire.
 
-   Si vous êtes arrivé à cette étape à partir d’un audit d’e-mail, [!DNL Coworker] continue directement à partir des informations d’audit.
+   Si vous êtes arrivé à cette étape à partir d&#39;un audit d&#39;e-mail, [!DNL Coworker] continue directement à partir des informations d&#39;audit.
 
-1. **Sélectionnez les sections à personnaliser** dans l’aperçu de l’e-mail, telles que l’objet et les sections de contenu spécifiques, puis confirmez.
+1. **Sélectionnez les sections à personnaliser** dans l&#39;aperçu de l&#39;e-mail, telles que l&#39;objet et les sections de contenu spécifiques, puis confirmez.
 
-1. **Vérifier les variantes générées.**
+1. **Examinez les variantes générées.**
 
-   Les variantes peuvent également varier d’un secteur à l’autre, par exemple un PDG des services de santé ou des services financiers. [!DNL Coworker] présente une grille **[!UICONTROL Variantes personnalisées]**, une carte par cohorte de persona, avec un objet, un titre, un corps et une option **[!UICONTROL Aperçu]**.
+   Les variantes peuvent également différer selon le secteur, par exemple un PDG dans les services de santé par rapport aux services financiers. [!DNL Coworker] présente une grille de **[!UICONTROL variantes personnalisées]**, une carte par cohorte de persona, avec un objet, un titre, un corps et une option **[!UICONTROL Aperçu]**.
 
-   Sélectionnez l’icône _Informations_ sur une carte pour afficher l’insight de cette variante (le persona sur lequel elle repose et l’insight d’engagement qui l’a informée) et régénérez une variante si nécessaire.
+   Sélectionnez l’icône _Informations_ sur une carte pour afficher l’insight de cette variante (le persona sur lequel elle repose et l’insight d’engagement qui l’a informée) et régénérer une variante si nécessaire.
 
    Vous pouvez filtrer la grille par persona.
 
 1. **Enregistrez la visionneuse.**
 
-   Cliquez sur **[!UICONTROL Enregistrer]** et confirmez. [!DNL Coworker] confirme que l’e-mail est désormais disponible dans la bibliothèque d’IA, puis demande si les modifications doivent également être appliquées à l’e-mail d’origine, qui le met à jour sur place.
+   Cliquez sur **[!UICONTROL Enregistrer]** et confirmez. [!DNL Coworker] confirme que l’e-mail est désormais disponible dans la bibliothèque d’IA, puis demande s’il faut appliquer les modifications à l’e-mail d’origine également, ce qui le met à jour.
 
 <!-- screenshot: "Personalized variants" grid showing persona cards with subject, headline, body, Preview, and the info-icon insight tooltip -->
 
-## Sortie enregistrée et utilisation dans un parcours {#saved-output}
+## Utiliser la sortie enregistrée dans un parcours {#saved-output}
 
-Quel que soit le flux à partir duquel vous commencez, la personnalisation génère un seul e-mail _personnalisé par l’IA_ stocké dans la bibliothèque d’IA. L’e-mail contient des blocs [contenu conditionnel](../content/conditional-content.md) indexés par persona. Pour modifier des sections, l’ouvrir dans l’[espace de conception visuelle](../content/email-authoring.md) et prévisualiser la résolution de chaque bloc saisi par une personne à l’aide du clavier, utilisez **[!UICONTROL Simuler du contenu]**.
+Quel que soit le flux à partir duquel vous commencez, la personnalisation génère un seul _e-mail personnalisé par l’IA_ stocké dans la bibliothèque d’IA. L’e-mail contient [du contenu conditionnel](../content/conditional-content.md) blocs saisis par des personas. Pour modifier les sections, l’ouvrir dans l’[espace de conception visuelle](../content/email-authoring.md) et prévisualiser la résolution de chaque bloc saisi par une personne, utilisez **[!UICONTROL Simuler du contenu]**.
 
-Pour utiliser l’e-mail dans un parcours, ajoutez un nœud [Envoyer un e-mail](../marketing/action-nodes.md) et sélectionnez **[!UICONTROL Utiliser un e-mail personnalisé par l’IA]**.
+Le système ajoute un e-mail personnalisé par l’IA à un parcours différemment d’un e-mail provenant de l’arborescence du programme. Vous la sélectionnez dans la bibliothèque d’IA au sein du nœud _Envoyer un e-mail_, définissez une configuration de canal et elle est publiée lorsque vous publiez le parcours.
 
-![Agir - Envoyer un e-mail - Utilisez un e-mail personnalisé par l’IA](../marketing/assets/person-action-node-email-source-personalized.png){width="450"}
+1. Dans la zone de travail de parcours, sélectionnez ou ajoutez un nœud [_Prendre une action_](../marketing/action-nodes.md#add-an-action-node) et définissez **[!UICONTROL Sélectionner une action]** sur **[!UICONTROL Envoyer un e-mail]**.
 
-Choisissez ensuite l’e-mail enregistré. Appliquez votre configuration et vos règles métier au nœud comme d’habitude.
+1. Sous _[!UICONTROL Source d’e-mail]_, sélectionnez **[!UICONTROL Utiliser un e-mail personnalisé par l’IA]**, puis cliquez sur **[!UICONTROL Sélectionner un e-mail]**.
+
+   ![Agir - Envoyer un e-mail - Utiliser un e-mail personnalisé par l’IA](../marketing/assets/person-action-node-email-source-personalized.png){width="450"}
+
+1. Dans la boîte de dialogue _[!UICONTROL Sélectionner un e-mail généré par l’IA]_, cochez la case de l’e-mail souhaité, puis cliquez sur **[!UICONTROL Sélectionner]**.
+
+   La boîte de dialogue répertorie les e-mails enregistrés dans la bibliothèque d’IA.
+
+   ![Sélectionner une boîte de dialogue d’e-mail générée par l’IA](../marketing/assets/person-action-node-email-select-ai-generated.png){width="450" zoomable="yes"}
+
+1. Dans les propriétés du nœud, cliquez sur **[!UICONTROL Modifier l&#39;e-mail]**.
+
+   Le nœud affiche désormais le nom de l’e-mail, qui s’affiche sous le parcours dans l’arborescence des programmes avec une icône rouge, car il n’est pas encore publié.
+
+1. Dans l’onglet **[!UICONTROL Actions]**, sélectionnez la **[!UICONTROL configuration du canal e-mail]**.
+
+   Cette configuration est requise avant la publication du parcours.
+
+   ![Onglet Actions avec la configuration du canal e-mail et l’e-mail dépublié sous le parcours dans l’arborescence des programmes](../marketing/assets/person-action-node-email-ai-channel-configuration.png){width="700" zoomable="yes"}
+
+1. Revenez au parcours et [publiez-le](../marketing/person-journeys.md#publish).
+
+Lorsque le parcours est publié, l’e-mail personnalisé par l’IA est publié avec celui-ci et son icône sous le parcours dans l’arborescence des programmes passe de rouge à vert. Si l’icône ne change pas immédiatement, actualisez l’arborescence des programmes.
+
+![Icône e-mail verte affichée après la publication du parcours](../marketing/assets/person-action-node-email-ai-published.png){width="350"}
 
 ## Comportement au moment de l’exécution {#run-time-behavior}
 
@@ -165,7 +189,7 @@ Vous sélectionnez l’e-mail personnalisé IA unique dans le parcours, et non u
 
 | Limite | Détail |
 | --- | --- |
-| **Personnages personnalisés** | Pas encore pris en charge. La compétence classe uniquement les cohortes de personnages à partir de [personnages dérivés](../audiences/personas.md) prêts à l’emploi. |
-| **Données insuffisantes pour obtenir des informations** | Si vos données ne prennent pas en charge une insight pour une cohorte de personas, la compétence l’indique et se réfère aux bonnes pratiques générales pour cette personne. |
-| **Modification en ligne lors de la création** | Seules les modifications de texte de base sont disponibles en ligne lorsque vous [créez et personnalisez un email à partir d’un modèle](#create-personalize-from-template). Les modifications avancées nécessitent l’[espace de conception visuelle](../content/email-authoring.md). |
+| **Personnages personnalisés** | Pas encore pris en charge. Les compétences classent les cohortes de personnages à partir de [personnages dérivés prêts à l’emploi](../audiences/personas.md) uniquement. |
+| **Données insuffisantes pour les informations** | Si vos données ne prennent pas en charge une insight pour une cohorte de personas, la compétence l’indique et se réfère aux bonnes pratiques générales pour cette personne. |
+| **Modification en ligne lors de la création** | Seules les modifications de texte de base sont disponibles en ligne lorsque vous [créez et personnalisez un e-mail à partir d’un modèle](#create-personalize-from-template). Les modifications avancées nécessitent [l&#39;espace de conception visuelle](../content/email-authoring.md). |
 | **Point de départ requis** | La personnalisation d’un e-mail nécessite un modèle ou un brouillon d’e-mail existant dans un programme. |
